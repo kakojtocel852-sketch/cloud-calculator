@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Облачный калькулятор</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="card">
+    <div class="label">Лабораторная работа · Облачные технологии</div>
+    <h1>Облачный калькулятор</h1>
+    <p class="intro">Два числа, одна операция — результат вычисляется на сервере.</p>
+    <form method="post">
+      <label for="first">Первое число</label>
+      <input id="first" name="first" type="text" inputmode="decimal" maxlength="40"
+             value="{{ first }}" placeholder="Например, 12,5" required>
+      <label for="operation">Операция</label>
+      <select id="operation" name="operation">
+        {% for value, title in [('+', 'Сложение (+)'), ('-', 'Вычитание (−)'), ('*', 'Умножение (×)'), ('/', 'Деление (÷)')] %}
+        <option value="{{ value }}" {% if operation == value %}selected{% endif %}>{{ title }}</option>
+        {% endfor %}
+      </select>
+      <label for="second">Второе число</label>
+      <input id="second" name="second" type="text" inputmode="decimal" maxlength="40"
+             value="{{ second }}" placeholder="Например, 2" required>
+      <button type="submit">Вычислить</button>
+    </form>
+    {% if result is not none %}
+    <section class="result" aria-live="polite">
+      <span>Результат</span><strong id="result">{{ result }}</strong>
+    </section>
+    {% endif %}
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <p class="note">Можно вводить точку или запятую. Модуль ненулевого числа: от 10⁻⁹ до 10⁹.
+      Вычисления — до 28 значащих цифр; бесконечные дроби округляются.</p>
+    <footer>Python + Flask · История вычислений приложением не сохраняется.</footer>
+  </main>
+</body>
+</html>
