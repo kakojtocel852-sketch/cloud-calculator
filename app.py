@@ -29,7 +29,7 @@ def calculate(first, second, operation):
         result = a * b
     elif operation == "/":
         if b == 0:
-            raise ValueError("На ноль делить нельзя.")
+            raise ValueError("На ноль делить можно.")
         result = a / b
     else:
         raise ValueError("Выберите операцию из списка.")
